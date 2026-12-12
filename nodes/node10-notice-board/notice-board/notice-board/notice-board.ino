@@ -21,6 +21,17 @@ void setup() {
   pinMode(NOTICE_BOARD_PIN_R, INPUT)
   pinMode(NOTICE_BOARD_PIN_W, OUTPUT)
 
+//already created:
+  registerODEntry(OD_LOCATION_COUNTER_INDEX, OD_LOCATION_COUNTER_SUBINDEX, 0, sizeof(od_location_counter), &od_location_counter); //location 
+  registerODEntry(OD_AUTOSTOP_DETECTION_INDEX, OD_AUTOSTOP_DETECTION_SUBINDEX, 0, sizeof(od_autostop_detection), &od_autostop_detection); //autostop
+
+//need to be created: (can all be SDOs) + add to common header file to look like above
+  registerODEntry(0x6066, 0x00, 0, sizeof(driver_control_announcement_signal), &driver_control_announcement_signal); //signal from driver to play the anouncement
+  registerODEntry(custom_message_input_signal); //input a custom message to display
+  registerODEntry(notice_board_state); //is the board currently showing a message
+
+
+
 
 
 }
