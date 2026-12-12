@@ -31,12 +31,35 @@ void setup() {
   registerODEntry(NOTICE_BOARD_STATE_INDEX, NOTICE_BOARD_STATE_SUBINDEX, 2, sizeof(notice_board_state), &notice_board_state); //is the board currently showing a message
 
 
-
+  xTaskCreatePinnedToCore(
+    CAN_Task,
+    "CAN Task",
+    6144,
+    &NODE_ID,
+    3,
+    NULL,
+    0
+  )
 
 
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
+  //User Code begin loop() ----------------------------------------------------
+  // --- Stopped mode (This is default starting point) ---
+  if (nodeOperatingMode == 0x02){ 
+    handleCAN(nodeID);
+  }
 
+  // --- Pre operational state (This is where you can do checks and make sure that everything is okay) ---
+  if (nodeOperatingMode == 0x80){ 
+    handleCAN(nodeID);
+  }
+
+  // --- Operational state (Normal operating mode) ---
+  if (nodeOperatingMode == 0x01){ 
+    handleCAN(nodeID);
+  }
+
+  //User code end loop() --------------------------------------------------------
 }
