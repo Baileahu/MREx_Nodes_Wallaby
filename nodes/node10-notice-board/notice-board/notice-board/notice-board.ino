@@ -23,8 +23,7 @@ void setup() {
 
 //already created:
   registerODEntry(OD_LOCATION_COUNTER_INDEX, OD_LOCATION_COUNTER_SUBINDEX, 0, sizeof(od_location_counter), &od_location_counter); //location 
-  registerODEntry(OD_AUTOSTOP_DETECTION_INDEX, OD_AUTOSTOP_DETECTION_SUBINDEX, 0, sizeof(od_autostop_detection), &od_autostop_detection); //autostop
-
+  
 //need to be created: (can all be SDOs) + added to common header file
   registerODEntry(DRIVER_CONTROL_ANNOUNCEMENT_SIGNAL_INDEX, DRIVER_CONTROL_ANNOUNCEMENT_SIGNAL_SUBINDEX, 0, sizeof(driver_control_announcement_signal), &driver_control_announcement_signal); //signal from driver to play the anouncement
   registerODEntry(CUSTOM_MESSAGE_INPUT_SIGNAL_INDEX, CUSTOM_MESSAGE_INPUT_SIGNAL_SUBINDEX, 2, sizeof(custom_message_input_signal), &custom_message_input_signal); //input a custom message to display
